@@ -10,6 +10,8 @@ const memberRoutes = require('./routes/Member')
 const checkoutRoutes = require('./routes/Checkout')
 
 const app = express();
+app.set("trust proxy", 1)
+const PORT = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs')
 app.set('views', 'views')
