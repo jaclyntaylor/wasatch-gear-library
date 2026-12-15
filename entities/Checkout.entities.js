@@ -31,7 +31,8 @@ const Checkout = new EntitySchema({
             target: 'Gear',
             joinColumn: {
                 name: 'gear_id'
-            }
+            },
+            onDelete: 'CASCADE'
         },
         member: {
             type: 'many-to-one',

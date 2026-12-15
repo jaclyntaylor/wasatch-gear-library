@@ -73,6 +73,14 @@ async function show(req, res) {
 
     const qrCode = await QRCode.toDataURL(pageUrl);
 
+    if (!req.session.visitedGear){
+        req.session.visitedGear = [];
+    }
+    const alreadyVisited = req.session.visitedGear.some(g =>g.id === item.id);
+    if (!alreadyVisited){
+        req.session.visitedGear.push({id: item.id, name: item.name})
+    }
+
     res.render('Gear/show', {title: item.name, item, history, available, today, qrCode, pageUrl})
 }
 
