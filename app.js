@@ -15,6 +15,7 @@ const mongoosePromise = mongoose.connect(process.env.MONGOOSE_DB);
 const passport = require('passport');
 const { MongoStore } = require('connect-mongo');
 const apiRoutes = require('./routes/api/gear');
+const { dueLabel } = require('./date');
 require("./auth/Github")
 
 const app = express();
@@ -22,6 +23,7 @@ const PORT = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs')
 app.set('views', 'views')
+app.locals.dueLabel = dueLabel;
 
 app.use(express.static("public"))
 app.use(express.urlencoded({extended: true}));

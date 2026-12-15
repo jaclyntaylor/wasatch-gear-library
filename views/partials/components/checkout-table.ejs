@@ -16,9 +16,9 @@
               <% if (c.returnedOn) { %>
                 <span class="text-muted">Returned <%= c.returnedOn %></span>
               <% } else if (c.dueOn < today) { %>
-                <span class="badge bg-danger">Overdue (due <%= c.dueOn %>)</span>
+                <span class="badge bg-danger" title="Due <%= c.dueOn %>"><%= dueLabel(c.dueOn) %></span>
               <% } else { %>
-                <span class="badge bg-secondary">Due <%= c.dueOn %></span>
+                <span class="badge bg-secondary" title="Due <%= c.dueOn %>"><%= dueLabel(c.dueOn) %></span>
               <% } %>
             </td>
             <td class="text-end">
