@@ -4,7 +4,7 @@ require('dotenv').config()
 const express = require("express");
 const { IsNull, LessThan } = require('typeorm');
 const postgres = require('./app-data-source');
-const {todayString} = require("./date");
+const {todayString, dueLabel} = require("./date");
 const gearRoutes = require('./routes/Gear')
 const memberRoutes = require('./routes/Member')
 const checkoutRoutes = require('./routes/Checkout')
@@ -15,7 +15,6 @@ const mongoosePromise = mongoose.connect(process.env.MONGOOSE_DB);
 const passport = require('passport');
 const { MongoStore } = require('connect-mongo');
 const apiRoutes = require('./routes/api/gear');
-const { dueLabel } = require('./date');
 require("./auth/Github")
 
 const app = express();
