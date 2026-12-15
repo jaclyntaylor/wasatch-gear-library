@@ -42,6 +42,19 @@
   </div>
 </div>
 
+<h2 class="h5 mb-3">Gear you've viewed</h2>
+<% if (visitedGear.length === 0) { %>
+  <div class="text-center text-muted bg-white shadow-sm rounded py-4 mb-4">
+    <p class="mb-0">You haven't looked at any gear yet. <a href="/gear">Browse the catalog</a>.</p>
+  </div>
+<% } else { %>
+  <div class="mb-4">
+    <% for (let i = 0; i < visitedGear.length; i++) { %>
+      <a href="/gear/<%= visitedGear[i].id %>" class="btn btn-sm btn-outline-secondary mb-1"><%= visitedGear[i].name %></a>
+    <% } %>
+  </div>
+<% } %>
+
 <h2 class="h5 mb-3">Due next</h2>
 <%- include('partials/components/checkout-table', { checkouts: openCheckout, today: today, emptyMessage: 'Nothing is checked out right now.' }) %>
 
